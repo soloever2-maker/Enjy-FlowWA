@@ -1,16 +1,88 @@
 'use client'
 
 // Weekly schedule preview — clean editorial table.
-// Shows condensed class times; full schedule + booking lives in the app.
+// Shows the real upcoming classes from the app (next 7 days, Cairo time).
+// Each class opens that class in the app, where it can be booked.
+// Falls back to the static preview if the app's data can't be loaded.
+import { useEffect, useState } from 'react'
 import { ArrowUpRight, Clock } from 'lucide-react'
 import { useLang } from '@/lib/lang-context'
-import { SCHEDULE_PREVIEW, CLASS_META, DEFAULT_CLASS_META, APP_WEB_URL } from '@/lib/site-config'
+import { supabase } from '@/lib/supabase'
+import {
+  SCHEDULE_PREVIEW,
+  CLASS_META,
+  DEFAULT_CLASS_META,
+  APP_WEB_URL,
+  byClassName,
+} from '@/lib/site-config'
 import SectionHeading from './SectionHeading'
 import Reveal from './Reveal'
 import FloatingBotanicals from './FloatingBotanicals'
 
+const TIME_ZONE = 'Africa/Cairo'
+
+type DayClass = { time: string; name: string; href?: string }
+type ScheduleDay = { key: string; day: { ar: string; en: string }; classes: DayClass[] }
+
+type SessionRow = {
+  id: string
+  start_time: string
+  class_type: { name: string } | { name: string }[] | null
+}
+
+const STATIC_DAYS: ScheduleDay[] = SCHEDULE_PREVIEW.map((d) => ({
+  key: d.day.en,
+  day: d.day,
+  classes: d.classes,
+}))
+
+function groupByDay(rows: SessionRow[]): ScheduleDay[] {
+  const dayKey = new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit' })
+  const dayEn = new Intl.DateTimeFormat('en-US', { timeZone: TIME_ZONE, weekday: 'long' })
+  const dayAr = new Intl.DateTimeFormat('ar-EG', { timeZone: TIME_ZONE, weekday: 'long' })
+  const time = new Intl.DateTimeFormat('en-US', { timeZone: TIME_ZONE, hour: 'numeric', minute: '2-digit', hour12: true })
+
+  const days: ScheduleDay[] = []
+  for (const row of rows) {
+    const type = Array.isArray(row.class_type) ? row.class_type[0] : row.class_type
+    if (!type?.name) continue
+    const start = new Date(row.start_time)
+    const key = dayKey.format(start)
+    let day = days.find((d) => d.key === key)
+    if (!day) {
+      day = { key, day: { ar: dayAr.format(start), en: dayEn.format(start) }, classes: [] }
+      days.push(day)
+    }
+    day.classes.push({
+      time: time.format(start),
+      name: type.name,
+      href: `${APP_WEB_URL}/class?id=${row.id}`,
+    })
+  }
+  return days
+}
+
 export default function SchedulePreview() {
   const { lang, t } = useLang()
+  const [days, setDays] = useState<ScheduleDay[]>(STATIC_DAYS)
+
+  useEffect(() => {
+    if (!supabase) return
+    const now = new Date()
+    const weekAhead = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000)
+    supabase
+      .from('class_sessions')
+      .select('id, start_time, class_type:class_types(name)')
+      .eq('is_cancelled', false)
+      .gte('start_time', now.toISOString())
+      .lt('start_time', weekAhead.toISOString())
+      .order('start_time', { ascending: true })
+      .then(({ data, error }) => {
+        if (error || !data || data.length === 0) return
+        const live = groupByDay(data as SessionRow[])
+        if (live.length > 0) setDays(live)
+      })
+  }, [])
 
   return (
     <section id="schedule" className="relative overflow-hidden py-16 md:py-24 bg-cream">
@@ -26,8 +98,8 @@ export default function SchedulePreview() {
 
         {/* Schedule grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-1 border-t hairline">
-          {SCHEDULE_PREVIEW.map((day, di) => (
-            <Reveal key={day.day.en} delay={di * 60}>
+          {days.map((day, di) => (
+            <Reveal key={day.key} delay={di * 60}>
               <div className="py-7 border-b hairline">
                 {/* Day name */}
                 <h3 className="font-display font-bold text-lg md:text-xl text-ink mb-4">
@@ -37,10 +109,13 @@ export default function SchedulePreview() {
                 {/* Classes */}
                 <div className="space-y-3">
                   {day.classes.map((cls, ci) => {
-                    const meta = CLASS_META[cls.name] ?? DEFAULT_CLASS_META
+                    const meta = byClassName(CLASS_META, cls.name) ?? DEFAULT_CLASS_META
                     return (
-                      <div
+                      <a
                         key={ci}
+                        href={cls.href}
+                        target={cls.href ? '_blank' : undefined}
+                        rel={cls.href ? 'noopener noreferrer' : undefined}
                         className="flex items-start gap-3 group/cls"
                       >
                         {/* Time */}
@@ -58,7 +133,7 @@ export default function SchedulePreview() {
                             {lang === 'ar' ? meta.ar : meta.en}
                           </p>
                         </div>
-                      </div>
+                      </a>
                     )
                   })}
                 </div>
