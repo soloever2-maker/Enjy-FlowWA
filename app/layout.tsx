@@ -30,7 +30,7 @@ const messiri = El_Messiri({
 
 export const metadata: Metadata = {
   // Update this when the final domain is connected
-  metadataBase: new URL('https://alignwithenjy.vercel.app'),
+  metadataBase: new URL('https://alignwithenjy.com'),
   title: 'Align with Enjy — Ladies-Only Yoga & Wellness Studio',
   description:
     'استوديو يوجا وويلنس للسيدات فقط بقيادة إنجي جبريل — كلاسات، ريتريتس، ومجتمع نسائي آمن وداعم. Yoga · Fitness · Wellness, a ladies-only studio in Egypt.',
