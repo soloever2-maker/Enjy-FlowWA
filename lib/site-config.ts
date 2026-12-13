@@ -21,8 +21,8 @@ export const MAPS_URL = 'https://www.google.com/maps?q=29.978662,30.988026'
 export const ENJY_PHOTO = '/enjy.jpg'
 
 // The live web app (used for "Or use the web app" + privacy policy)
-export const APP_WEB_URL = 'https://wellness-hub-ten.vercel.app'
-export const PRIVACY_URL = 'https://wellness-hub-ten.vercel.app/privacy'
+export const APP_WEB_URL = 'https://app.alignwithenjy.com'
+export const PRIVACY_URL = 'https://app.alignwithenjy.com/privacy'
 
 // Hero stats — tasteful editable numbers
 export const STATS = [
