@@ -13,7 +13,7 @@ export default function Hero() {
 
   return (
     <section id="top" className="bg-cream pt-14 md:pt-16">
-      <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 pt-8 sm:px-8 md:grid-cols-2 md:gap-12 md:pt-12 lg:gap-16">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 pt-8 sm:px-8 lg:grid-cols-[5fr_7fr] md:gap-12 md:pt-12 lg:gap-16">
         <div className="md:py-8">
           <p className="eyebrow mb-4 text-sage-deep">{t('hero.eyebrow')}</p>
           <h1 className="font-display text-4xl font-bold leading-tight text-ink lg:text-6xl">
@@ -35,9 +35,10 @@ export default function Hero() {
             </a>
           </div>
         </div>
-        <div className="relative aspect-[4/3] overflow-hidden rounded-t-full bg-sage/20 md:aspect-[6/7]">
-          <Image src="/hero-beach.jpg" alt="" fill priority sizes="(min-width: 768px) 48vw, 100vw"
-            className="object-cover" style={{ objectPosition: 'center 30%' }} />
+        <div className="overflow-hidden rounded-2xl bg-sage/20">
+          <Image src="/hero-beach.jpg" alt={lang === 'en' ? 'A woman practising a standing side stretch in a sunlit studio' : 'سيدة تمارس تمرين تمدد جانبي في الاستوديو'}
+            width={1376} height={768} priority sizes="(min-width: 1024px) 58vw, 100vw"
+            className="h-auto w-full" />
         </div>
       </div>
       <div className="mx-auto max-w-7xl px-5 sm:px-8">

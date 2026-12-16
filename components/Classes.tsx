@@ -68,26 +68,19 @@ export default function Classes() {
               >
                 <a
                   href="/#app"
-                  className="group relative block overflow-hidden rounded-card bg-cream-deep md:bg-ink/5 md:aspect-[3/2]"
+                  className="group relative block overflow-hidden rounded-card bg-cream-deep border border-sage/20"
                 >
                   {/* Photo — its own 3:2 box on mobile, the whole card from md up */}
-                  <div className="relative aspect-[3/2] md:absolute md:inset-0 md:aspect-auto overflow-hidden">
+                  <div className="relative aspect-[3/2]  overflow-hidden">
                     <Image
                       src={image}
                       alt={c.name}
                       fill
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      className="object-cover "
                       quality={90}
                       sizes="(max-width: 768px) 100vw, 50vw"
                     />
-                    <div
-                      className="absolute inset-0 hidden md:block transition-opacity duration-500"
-                      style={{
-                        background:
-                          'linear-gradient(180deg, rgba(53,72,62,0) 30%, rgba(53,72,62,0.14) 55%, rgba(53,72,62,0.78) 100%)',
-                      }}
-                      aria-hidden
-                    />
+
                     <div className="absolute inset-0 bg-sage-deep/0 group-hover:bg-sage-deep/10 transition-colors duration-500" aria-hidden />
 
                     {/* Top badges — duration + level */}
@@ -103,14 +96,14 @@ export default function Classes() {
                   </div>
 
                   {/* Text — under the photo on mobile, over its bottom from md up */}
-                  <div className="relative p-5 md:absolute md:inset-x-0 md:bottom-0 md:p-7 flex flex-col gap-2">
-                    <h3 className="font-display font-bold text-xl md:text-2xl lg:text-3xl text-ink md:text-cream leading-tight md:drop-shadow-sm">
+                  <div className="relative p-5 md:p-7 flex flex-col gap-2">
+                    <h3 className="font-display font-bold text-xl md:text-2xl lg:text-3xl text-ink leading-tight">
                       {c.name}
                     </h3>
-                    <p className="text-ink-muted md:text-cream/80 text-sm md:text-base leading-relaxed max-w-md md:drop-shadow-sm">
+                    <p className="text-ink-muted text-sm md:text-base leading-relaxed max-w-md">
                       {lang === 'ar' ? meta.ar : meta.en}
                     </p>
-                    <span className="inline-flex items-center gap-1.5 eyebrow text-terracotta-deep md:text-cream/70 mt-1 md:group-hover:text-cream transition-colors">
+                    <span className="inline-flex items-center gap-1.5 eyebrow text-terracotta-deep mt-1 transition-colors">
                       {t('classes.book')}
                       <ArrowUpRight className="w-3.5 h-3.5 rtl:-scale-x-100 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </span>

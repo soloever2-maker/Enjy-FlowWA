@@ -5,7 +5,7 @@
 
 /* ── SVG shape factories ─────────────────────────────────────── */
 
-const Daisy = ({ color }: { color: string }) => (
+export const Daisy = ({ color }: { color: string }) => (
   <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
     {[0, 60, 120, 180, 240, 300].map((r) => (
       <ellipse
