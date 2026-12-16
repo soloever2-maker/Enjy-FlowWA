@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { MessageCircle, Instagram } from 'lucide-react'
 import BrandIcon from './BrandIcon'
 import { useLang } from '@/lib/lang-context'
@@ -82,16 +83,13 @@ export function Footer() {
   return (
     <footer className="bg-cream-deep border-t border-ink/8 pt-14 pb-8 overflow-hidden">
       <div className="max-w-6xl mx-auto px-5">
-        {/* Oversized wordmark spanning the width */}
-        <p
-          className="font-display font-bold text-logo-terracotta lowercase leading-none text-[clamp(2.6rem,9vw,6.5rem)] tracking-tight text-center select-none"
-          aria-hidden
-        >
-          align with enjy
-        </p>
-        <p className="text-center text-[0.75rem] tracking-[0.3em] uppercase text-slate font-semibold mt-3">
-          {t('footer.tagline')}
-        </p>
+        <Image
+          src="/align-with-enjy.svg"
+          width={1070}
+          height={1360}
+          alt="Align with Enjy"
+          className="mx-auto h-auto w-36 md:w-44"
+        />
 
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-ink/8 pt-6 text-[0.8rem] text-ink-muted">
           <p>
