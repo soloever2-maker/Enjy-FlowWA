@@ -20,17 +20,15 @@ const NAV_LINKS = [
   { href: '/contact', key: 'nav.contact' },
 ] as const
 
-/* ── Horizontal text logo ─────────────────────────────────────── */
-function BrandLogo({ size = 'sm' }: { size?: 'sm' | 'md' }) {
-  const text = size === 'sm' ? 'text-[0.95rem]' : 'text-lg'
+function BrandLogo() {
   return (
-    <span className={`font-display italic ${text} leading-none tracking-tight select-none inline-flex items-center gap-[5px]`}>
-      <span className="text-logo-terracotta">align</span>
-      <span className="w-[5px] h-[5px] rounded-full bg-logo-sage inline-block flex-shrink-0" />
-      <span className="text-sage-deep">with</span>
-      <span className="w-[5px] h-[5px] rounded-full bg-logo-sage inline-block flex-shrink-0" />
-      <span className="text-logo-terracotta">enjy</span>
-    </span>
+    <Image
+      src="/align-with-enjy-horizontal.svg"
+      alt="Align with Enjy"
+      width={1985}
+      height={346}
+      className="h-auto w-32 lg:w-40"
+    />
   )
 }
 
@@ -78,19 +76,8 @@ export default function Navbar() {
         }`}
       >
         <nav className="max-w-7xl mx-auto px-5 md:px-6 h-14 md:h-16 flex items-center justify-between gap-4">
-          {/* Logo — text on mobile, PNG on desktop */}
           <Link href="/" className="flex-shrink-0">
-            <span className="lg:hidden">
-              <BrandLogo size="sm" />
-            </span>
-            <Image
-              src="/logo-transparent.png"
-              alt="Align with Enjy"
-              width={100}
-              height={40}
-              className="hidden lg:block h-10 w-auto object-contain"
-              priority
-            />
+            <BrandLogo />
           </Link>
 
           {/* Desktop links */}
@@ -158,7 +145,7 @@ export default function Navbar() {
             {/* Top bar — logo + close */}
             <div className="flex items-center justify-between px-5 h-14">
               <Link href="/" onClick={close} className="flex-shrink-0">
-                <BrandLogo size="sm" />
+                <BrandLogo />
               </Link>
               <button
                 onClick={close}

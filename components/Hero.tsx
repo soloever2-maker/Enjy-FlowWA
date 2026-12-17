@@ -1,10 +1,8 @@
 'use client'
 
-// Hero — single full-width brand image, then logo + content.
 import Image from 'next/image'
 import { useLang } from '@/lib/lang-context'
 import { STATS } from '@/lib/site-config'
-import FloatingBotanicals from './FloatingBotanicals'
 import BrandIcon, { type BrandIconName } from './BrandIcon'
 
 // Years of experience, happy members, class styles
@@ -15,86 +13,35 @@ export default function Hero() {
 
   return (
     <section id="top" className="bg-cream pt-14 md:pt-16">
-      {/* ── Hero image ──────────────────────────────────────── */}
-      <div className="relative w-full aspect-[16/9] md:aspect-[21/9] overflow-hidden bg-ink/5">
-        <Image
-          src="/hero-beach.jpg"
-          alt="Woman stretching in a sunlit yoga studio"
-          fill
-          priority
-          quality={90}
-          sizes="100vw"
-          className="object-cover"
-          style={{ objectPosition: 'center 30%' }}
-        />
-
-        {/* Bottom fade into cream */}
-        <div
-          className="absolute inset-x-0 bottom-0 h-20 md:h-28 z-[5]"
-          style={{
-            background:
-              'linear-gradient(180deg, transparent 0%, #F4EFE5 100%)',
-          }}
-          aria-hidden
-        />
+      <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 pt-8 sm:px-8 lg:grid-cols-[5fr_7fr] md:gap-12 md:pt-12 lg:gap-16">
+        <div className="md:py-8">
+          <p className="eyebrow mb-4 text-sage-deep">{t('hero.eyebrow')}</p>
+          <h1 className="font-display text-4xl font-bold leading-tight text-ink lg:text-6xl">
+            {t('hero.title.1')}{' '}
+            <em className={lang === 'en' ? 'text-terracotta-deep italic' : 'text-terracotta-deep not-italic'}>
+              {t('hero.title.2')}
+            </em>{' '}
+            {t('hero.title.3')}
+          </h1>
+          <p className="mt-5 max-w-xl leading-relaxed text-ink-muted md:text-lg">
+            {t('hero.sub')}
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 md:mt-8">
+            <a href="/#app" className="btn-primary eyebrow px-6 py-4">
+              {t('hero.cta.primary')}
+            </a>
+            <a href="/classes" className="eyebrow border-b border-ink/40 py-2 text-ink hover:text-terracotta-deep">
+              {t('hero.cta.secondary')}
+            </a>
+          </div>
+        </div>
+        <div className="overflow-hidden rounded-2xl bg-sage/20">
+          <Image src="/hero-beach.jpg" alt={lang === 'en' ? 'A woman practising a standing side stretch in a sunlit studio' : 'سيدة تمارس تمرين تمدد جانبي في الاستوديو'}
+            width={1376} height={768} priority sizes="(min-width: 1024px) 58vw, 100vw"
+            className="h-auto w-full" />
+        </div>
       </div>
-
-      {/* ── Logo + content ─────────────────────────────────── */}
-      <div className="relative">
-        {/* Botanical decorations */}
-        <FloatingBotanicals />
-
-        <div className="max-w-4xl mx-auto px-6 text-center -mt-6 md:-mt-10 relative z-10">
-        {/* Transparent logo */}
-        <div className="flex justify-center mb-8 md:mb-10">
-          <Image
-            src="/logo-transparent.png"
-            alt="Align with Enjy"
-            width={180}
-            height={120}
-            className="w-32 md:w-44 h-auto"
-          />
-        </div>
-
-        {/* Eyebrow */}
-        <p className="eyebrow text-ink-muted mb-4 md:mb-5">
-          {t('hero.eyebrow')}
-        </p>
-
-        {/* Main heading */}
-        <h1 className="font-display text-ink font-bold leading-[1.08] text-3xl md:text-5xl lg:text-6xl">
-          {t('hero.title.1')}{' '}
-          <em
-            className={`text-terracotta-deep ${
-              lang === 'en' ? 'italic' : 'not-italic'
-            }`}
-          >
-            {t('hero.title.2')}
-          </em>{' '}
-          {t('hero.title.3')}
-        </h1>
-
-        {/* Sub text */}
-        <p className="mt-4 md:mt-6 text-ink-muted text-sm md:text-lg max-w-xl mx-auto leading-relaxed">
-          {t('hero.sub')}
-        </p>
-
-        {/* CTAs */}
-        <div className="mt-8 md:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a
-            href="/#app"
-            className="btn-primary eyebrow px-9 py-4 w-full sm:w-auto text-center"
-          >
-            {t('hero.cta.primary')}
-          </a>
-          <a
-            href="/classes"
-            className="eyebrow text-ink border-b border-ink/30 pb-1.5 hover:text-terracotta-deep hover:border-terracotta-deep transition-colors"
-          >
-            {t('hero.cta.secondary')}
-          </a>
-        </div>
-
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Stats */}
         <div className="mt-12 md:mt-16 flex flex-wrap items-end justify-center gap-x-10 md:gap-x-14 gap-y-4 border-t hairline pt-8 pb-6">
           {STATS.map((s, i) => (
@@ -109,7 +56,6 @@ export default function Hero() {
             </div>
           ))}
         </div>
-      </div>
       </div>
     </section>
   )

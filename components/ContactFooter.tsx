@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { MessageCircle, Instagram } from 'lucide-react'
 import BrandIcon from './BrandIcon'
 import { useLang } from '@/lib/lang-context'
@@ -11,7 +12,7 @@ import {
 } from '@/lib/site-config'
 import SectionHeading from './SectionHeading'
 import Reveal from './Reveal'
-import FloatingBotanicals from './FloatingBotanicals'
+import FloatingBotanicals, { Daisy } from './FloatingBotanicals'
 
 const CARDS = [
   {
@@ -80,18 +81,15 @@ export function Contact() {
 export function Footer() {
   const { t } = useLang()
   return (
-    <footer className="bg-cream-deep border-t border-ink/8 pt-14 pb-8 overflow-hidden">
+    <footer className="bg-cream-deep border-t border-ink/8 pt-14 pb-28 overflow-hidden">
       <div className="max-w-6xl mx-auto px-5">
-        {/* Oversized wordmark spanning the width */}
-        <p
-          className="font-display font-bold text-logo-terracotta lowercase leading-none text-[clamp(2.6rem,9vw,6.5rem)] tracking-tight text-center select-none"
-          aria-hidden
-        >
-          align with enjy
-        </p>
-        <p className="text-center text-[0.75rem] tracking-[0.3em] uppercase text-slate font-semibold mt-3">
-          {t('footer.tagline')}
-        </p>
+        <Image
+          src="/align-with-enjy.svg"
+          width={1070}
+          height={1360}
+          alt="Align with Enjy"
+          className="mx-auto h-auto w-36 md:w-44"
+        />
 
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-ink/8 pt-6 text-[0.8rem] text-ink-muted">
           <p>
@@ -112,15 +110,17 @@ export function Footer() {
 }
 
 export function WhatsAppFloat() {
+  const { lang } = useLang()
   return (
     <a
       href={WHATSAPP_URL}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="WhatsApp"
-      className="fixed bottom-6 end-6 z-40 w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-[0_10px_30px_rgba(37,211,102,0.4)] transition-transform hover:scale-110"
+      aria-label={lang === 'en' ? 'Chat with us on WhatsApp (opens in a new tab)' : 'تواصلي معنا على واتساب (يفتح في نافذة جديدة)'}
+      className="fixed bottom-4 end-4 z-40 flex min-h-12 items-center gap-2 rounded-full border border-sage/40 bg-cream px-3 py-2 text-sage-deep shadow-lg transition-colors hover:bg-cream-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sage-deep"
     >
-      <MessageCircle className="w-7 h-7" />
+      <span className="block h-8 w-8" aria-hidden="true"><Daisy color="currentColor" /></span>
+      <span className="text-sm font-medium">{lang === 'en' ? 'WhatsApp' : 'واتساب'}</span>
     </a>
   )
 }

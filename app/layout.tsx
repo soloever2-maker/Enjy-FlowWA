@@ -33,14 +33,14 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://alignwithenjy.com'),
   title: 'Align with Enjy — Ladies-Only Yoga & Wellness Studio',
   description:
-    'استوديو يوجا وويلنس للسيدات فقط بقيادة إنجي جبريل — كلاسات، ريتريتس، ومجتمع نسائي آمن وداعم. Yoga · Fitness · Wellness, a ladies-only studio in Egypt.',
+    'Yoga, fitness and wellness for women in Egypt. Explore classes, retreats and a supportive community led by Enjy Gebril.',
   // Tells the browser (especially iOS Safari) to paint the status bar
   // and any exposed chrome area in cream instead of white.
   themeColor: '#F4EFE5',
   openGraph: {
     title: 'Align with Enjy — Yoga · Fitness · Wellness',
     description:
-      'استوديو يوجا وويلنس للسيدات فقط — كلاسات وريتريتس ومجتمع نسائي آمن بقيادة إنجي جبريل.',
+      'A ladies-only yoga and wellness studio in Egypt. Classes, retreats and a supportive community led by Enjy Gebril.',
     images: ['/retreat-aswan.jpg'],
     type: 'website',
   },
@@ -59,8 +59,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    // Arabic is the default; LangProvider flips lang/dir on the client
-    <html lang="ar" dir="rtl" suppressHydrationWarning style={{ backgroundColor: '#F4EFE5' }}>
+    // English is the default; LangProvider flips lang/dir on the client
+    <html lang="en" dir="ltr" suppressHydrationWarning style={{ backgroundColor: '#F4EFE5' }}>
       <body
         className={`${playfair.variable} ${jost.variable} ${plexArabic.variable} ${messiri.variable} font-body bg-cream text-ink antialiased`}
         style={{ backgroundColor: '#F4EFE5' }}
