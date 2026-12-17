@@ -7,7 +7,8 @@
    ===================================================================== */
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
+  scroll-padding-top: 76px;
   background-color: #F4EFE5;
 }
 
@@ -121,3 +122,23 @@ svg.lucide { stroke-width: 1.5; }
   opacity: 0;
   animation: menuSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+.studio-title,.studio-band h1{font-size:clamp(2.65rem,4.65vw,5.1rem);line-height:1.11;font-weight:500}
+:lang(en).studio-title{letter-spacing:-.045em}
+.studio-photo{position:relative;isolation:isolate;margin:12px 0 18px}
+.studio-photo:before{content:"";position:absolute;inset:-4% 3% -5% -2%;border:1px solid #ae694c;border-radius:49% 51% 44% 56%;transform:rotate(-6deg);z-index:-1}
+.studio-photo img{border-radius:4px 4px 4px 18%}
+.studio-paths{display:grid;grid-template-columns:repeat(3,1fr);gap:3%;margin-top:3rem;color:#35483e}
+.studio-paths a{display:flex;align-items:center;gap:1rem;padding:1.6rem 0;border-block:1px solid #35483e44;font-size:.94rem}
+.studio-paths strong{display:block;font-size:1.75rem;font-weight:500}
+.studio-paths svg{flex:none;color:#995737;transition:transform .35s}
+.studio-paths a:hover svg{transform:rotate(-12deg)}
+.studio-paths a:hover strong{text-decoration:underline;text-underline-offset:5px}
+.studio-paths span:last-child{margin-inline-start:auto;font-size:1.4rem}
+.studio-band{background:#35483e;color:#f4efe5;display:flex;align-items:center;gap:1.5rem;padding:clamp(2rem,5vw,6rem) max(6%,(100% - 1200px)/2);flex-wrap:wrap}
+.studio-band nav{display:flex;gap:1.5rem;margin-inline-start:auto;flex-wrap:wrap}
+.studio-band a{padding-block:.7rem;border-bottom:1px solid}
+#schedule{background:#eee6d7;min-height:65vh}
+#classes img{border-radius:3px 3px 3px 12%}
+@media(max-width:900px){.studio-paths{grid-template-columns:1fr;gap:0;margin-top:1rem}.studio-paths a{padding:1rem 0;border-bottom:0}.studio-paths a:last-child{border-bottom:1px solid #35483e44}.studio-band nav{margin:0;width:100%}.studio-paths strong{font-size:1.45rem}}
+@media(prefers-reduced-motion:reduce){.studio-paths svg{transition:none}}

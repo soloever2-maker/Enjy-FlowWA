@@ -24,7 +24,7 @@ import FloatingBotanicals from './FloatingBotanicals'
 
 type ClassType = { name: string }
 
-export default function Classes() {
+export default function Classes({select}:{select?:(name:string)=>void} = {}) {
   const { lang, t } = useLang()
   const [classes, setClasses] = useState<ClassType[]>(FALLBACK_CLASSES)
 
@@ -50,7 +50,7 @@ export default function Classes() {
           />
         </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
           {classes.map((c, i) => {
             const meta = byClassName(CLASS_META, c.name) ?? DEFAULT_CLASS_META
             const image = byClassName(CLASS_IMAGES, c.name) ?? FALLBACK_CLASS_IMAGE
@@ -67,8 +67,8 @@ export default function Classes() {
                 }
               >
                 <a
-                  href="/#app"
-                  className="group relative block overflow-hidden rounded-card bg-cream-deep border border-sage/20"
+                  href="#schedule" onClick={()=>select?.(c.name)}
+                  className="group relative block overflow-hidden border-b border-sage/30"
                 >
                   {/* Photo — its own 3:2 box on mobile, the whole card from md up */}
                   <div className="relative aspect-[3/2]  overflow-hidden">
@@ -96,7 +96,7 @@ export default function Classes() {
                   </div>
 
                   {/* Text — under the photo on mobile, over its bottom from md up */}
-                  <div className="relative p-5 md:p-7 flex flex-col gap-2">
+                  <div className="relative py-6 flex flex-col gap-2">
                     <h3 className="font-display font-bold text-xl md:text-2xl lg:text-3xl text-ink leading-tight">
                       {c.name}
                     </h3>
@@ -104,7 +104,7 @@ export default function Classes() {
                       {lang === 'ar' ? meta.ar : meta.en}
                     </p>
                     <span className="inline-flex items-center gap-1.5 eyebrow text-terracotta-deep mt-1 transition-colors">
-                      {t('classes.book')}
+                      {lang==='ar'?'شوفي المواعيد':'View times'}
                       <ArrowUpRight className="w-3.5 h-3.5 rtl:-scale-x-100 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </span>
                   </div>

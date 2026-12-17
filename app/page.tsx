@@ -9,8 +9,8 @@ export default function Home() {
     <SiteShell offsetTop={false}>
       <Hero />
       <FirstClass />
-      <Reviews />
       <DownloadApp />
+      <Reviews />
     </SiteShell>
   )
 }

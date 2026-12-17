@@ -1,9 +1,6 @@
 import type { Metadata } from 'next'
 import SiteShell from '@/components/SiteShell'
-import Classes from '@/components/Classes'
-import SchedulePreview from '@/components/SchedulePreview'
-import WaveDivider from '@/components/WaveDivider'
-import PageHero from '@/components/PageHero'
+import Planner from '@/components/Planner'
 
 export const metadata: Metadata = {
   title: 'Classes — Align with Enjy',
@@ -14,10 +11,7 @@ export const metadata: Metadata = {
 export default function ClassesPage() {
   return (
     <SiteShell>
-      <PageHero image="/classes/chair-yoga.jpg" titleKey="nav.classes" />
-      <Classes />
-      <WaveDivider />
-      <SchedulePreview />
+      <Planner />
     </SiteShell>
   )
 }

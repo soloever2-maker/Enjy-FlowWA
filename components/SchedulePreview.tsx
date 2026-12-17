@@ -3,13 +3,13 @@
 // Weekly schedule preview — clean editorial table.
 // Shows the real upcoming classes from the app (next 7 days, Cairo time).
 // Each class opens that class in the app, where it can be booked.
-// Falls back to the static preview if the app's data can't be loaded.
+// Only display live sessions.
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, Clock } from 'lucide-react'
 import { useLang } from '@/lib/lang-context'
 import { supabase } from '@/lib/supabase'
 import {
-  SCHEDULE_PREVIEW,
+
   CLASS_META,
   DEFAULT_CLASS_META,
   APP_WEB_URL,
@@ -29,12 +29,6 @@ type SessionRow = {
   start_time: string
   class_type: { name: string } | { name: string }[] | null
 }
-
-const STATIC_DAYS: ScheduleDay[] = SCHEDULE_PREVIEW.map((d) => ({
-  key: d.day.en,
-  day: d.day,
-  classes: d.classes,
-}))
 
 function groupByDay(rows: SessionRow[]): ScheduleDay[] {
   const dayKey = new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit' })
@@ -62,9 +56,12 @@ function groupByDay(rows: SessionRow[]): ScheduleDay[] {
   return days
 }
 
-export default function SchedulePreview() {
+export default function SchedulePreview({choice='',reset}:{choice?:string;reset?:()=>void}={}) {
   const { lang, t } = useLang()
-  const [days, setDays] = useState<ScheduleDay[]>(STATIC_DAYS)
+  const [source,setDays]=useState<ScheduleDay[]>([])
+  const [loading,setLoading]=useState(Boolean(supabase))
+  const days=choice?source.map(d=>({...d,classes:d.classes.filter(c=>c.name.trim().toLowerCase()===choice.trim().toLowerCase())})).filter(d=>d.classes.length):source
+  const ar=lang==='ar'
 
   useEffect(() => {
     if (!supabase) return
@@ -78,6 +75,7 @@ export default function SchedulePreview() {
       .lt('start_time', weekAhead.toISOString())
       .order('start_time', { ascending: true })
       .then(({ data, error }) => {
+        setLoading(false)
         if (error || !data || data.length === 0) return
         const live = groupByDay(data as SessionRow[])
         if (live.length > 0) setDays(live)
@@ -85,7 +83,7 @@ export default function SchedulePreview() {
   }, [])
 
   return (
-    <section id="schedule" className="relative overflow-hidden py-16 md:py-24 bg-cream">
+    <section id="schedule" tabIndex={-1} className="relative overflow-hidden py-16 md:py-24 bg-cream">
       <FloatingBotanicals mirror />
       <div className="relative z-10 max-w-7xl mx-auto px-6">
         <Reveal>
@@ -96,7 +94,10 @@ export default function SchedulePreview() {
           />
         </Reveal>
 
-        {/* Schedule grid */}
+        <div className="text-center pb-6" aria-live="polite">
+          {choice && <p className="text-xl mb-3"><bdi>{choice}</bdi> · <button className="underline" onClick={reset}>{ar?'كل الحصص':'Show all classes'}</button></p>}
+          {loading ? (ar?'بنحمّل المواعيد…':'Loading sessions…') : !days.length ? (ar?'مفيش مواعيد ظاهرة هنا. راجعي الجدول الكامل في التطبيق.':'No times to show here. Check the full schedule in the app.') : (ar?'بتوقيت القاهرة · اختاري موعد للحجز':'Cairo time · Select a session to book')}
+        </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-1 border-t hairline">
           {days.map((day, di) => (
             <Reveal key={day.key} delay={di * 60}>
@@ -116,7 +117,7 @@ export default function SchedulePreview() {
                         href={cls.href}
                         target={cls.href ? '_blank' : undefined}
                         rel={cls.href ? 'noopener noreferrer' : undefined}
-                        className="flex items-start gap-3 group/cls"
+                        className="flex items-start gap-3 group/cls py-3 hover:underline"
                       >
                         {/* Time */}
                         <span className="flex items-center gap-1.5 text-ink-muted text-xs font-medium tabular-nums min-w-[72px] pt-0.5">
