@@ -14,7 +14,7 @@ export const PLAY_STORE_URL =
 export const WHATSAPP_NUMBER = '201063751653'
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`
 export const INSTAGRAM_URL = 'https://www.instagram.com/yoga_together_forlife'
-export const MAPS_URL = 'https://www.google.com/maps?q=29.978662,30.988026'
+export const MAPS_URL = 'https://maps.app.goo.gl/Pco3QzQdeP5i2pxk9?g_st=ac'
 
 // Enjy's portrait for the About section. Drop a photo at /public/enjy.jpg
 // and set this to '/enjy.jpg'. Empty = a clean typographic block renders.
