@@ -3,7 +3,7 @@
 import Mark from './Mark'
 import Image from 'next/image'
 import { useLang } from '@/lib/lang-context'
-import { STATS } from '@/lib/site-config'
+import { STATS, ENJY_PHOTO } from '@/lib/site-config'
 import BrandIcon, { type BrandIconName } from './BrandIcon'
 
 // Years of experience, happy members, class styles
@@ -12,44 +12,19 @@ const STAT_ICONS: BrandIconName[] = ['balance', 'women-community', 'yoga']
 export default function Hero() {
   const { lang, t } = useLang()
 
-  return (
-    <section id="top" className="bg-cream pt-14 md:pt-16">
-      <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 pt-8 sm:px-8 lg:grid-cols-[5fr_7fr] md:gap-12 md:pt-12 lg:gap-16">
-        <div className="md:py-8">
-          <p className="eyebrow mb-4 text-sage-deep">{t('hero.eyebrow')}</p>
-          <h1 className="font-display studio-title">
-            {t('hero.title.1')}{' '}
-            <em className={lang === 'en' ? 'text-terracotta-deep italic' : 'text-terracotta-deep not-italic'}>
-              {t('hero.title.2')}
-            </em>{' '}
-            {t('hero.title.3')}
-          </h1>
-          <p className="mt-5 max-w-xl leading-relaxed text-ink-muted md:text-lg">
-            {t('hero.sub')}
-          </p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 md:mt-8">
-            <a href="/classes" className="btn-primary px-7 py-4">{t('hero.cta.secondary')}</a>
-            <a href="/classes#schedule" className="underline underline-offset-8 py-3">{lang==='ar'?'جدول الأسبوع':'Weekly schedule'}</a>
-          </div>
-        </div>
-        <div className="studio-photo">
-          <Image src="/hero-beach.jpg" alt={lang === 'en' ? 'A woman practising a standing side stretch in a sunlit studio' : 'سيدة تمارس تمرين تمدد جانبي في الاستوديو'}
-            width={1376} height={768} priority sizes="(min-width: 1024px) 58vw, 100vw"
-            className="h-auto w-full" />
-        </div>
+  const ar=lang==='ar'
+  return <section id="top" className="pt-14 md:pt-16">
+    <div className="cover">
+      <Image src="/hero-beach.jpg" width={1376} height={768} priority sizes="100vw" alt={ar?'تمرين تمدد في الاستوديو':'Side stretch in the studio'}/>
+      <div className="cover-copy">
+        <p className="eyebrow">{t('hero.eyebrow')}</p>
+        <h1 className="font-display">{ar?'يوجا وحركة':'Yoga & movement'}<br/><em>{ar?'مع إنجي':'with Enjy'}</em></h1>
+        <p>{ar?'من اليوجا الهادية لتمارين القوة، اختاري الحصة اللي تناسبك النهارده.':'From gentle yoga to strength training, choose a class that fits your day.'}</p>
+        <div className="actions"><a href="/classes">{t('hero.cta.secondary')}</a><a href="/classes#schedule">{ar?'جدول الأسبوع':'Weekly schedule'}</a></div>
       </div>
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <nav className="studio-paths">
-          {[
-           ['/classes','Classes','الحصص','Compare styles, levels and duration','قارني الأنواع والمستويات والمدة'],
-           ['/classes#schedule','Schedule','الجدول','Find a time and book','اختاري موعد واحجزي'],
-           ['/retreats','Retreats','الريتريتس','Explore retreats with Enjy','اكتشفي الرحلات مع إنجي']
-          ].map(([url,en,ar,detail,arabic],i)=><a href={url} key={url}>
-            <Mark i={i}/><span><strong className="font-display">{lang==='ar'?ar:en}</strong>{lang==='ar'?arabic:detail}</span><span aria-hidden="true">{lang==='ar'?'↖':'↗'}</span>
-          </a>)}
-        </nav>
-        <div className="mt-4 flex flex-wrap items-end justify-center gap-x-10 md:gap-x-14 gap-y-4 pt-5 pb-10">
-          {STATS.map((s, i) => (
+    </div>
+    <div className="numbers">
+    {STATS.map((s, i) => (
             <div key={s.en} className="flex items-center gap-2 md:gap-3">
               <BrandIcon name={STAT_ICONS[i] ?? 'balance'} className="w-7 h-7 md:w-9 md:h-9" />
               <span className="font-display font-bold text-2xl md:text-4xl text-ink">
@@ -60,8 +35,15 @@ export default function Hero() {
               </span>
             </div>
           ))}
-        </div>
-      </div>
-    </section>
-  )
+
+    </div>
+    <div className="story">
+      {ENJY_PHOTO && <div className="portrait"><Image src={ENJY_PHOTO} alt="Enjy Gebril" width={620} height={800} sizes="(min-width:800px) 38vw,90vw" /></div>}
+      <div><Mark i={0}/><h2 className="font-display">{ar?'اتعرّفي على إنجي جبريل':'Meet Enjy Gebril'}</h2><p>{t('about.bio.1')}</p><a href="/about">{ar?'قصتها والاستوديو':'Her story and the studio'} ↗</a></div>
+    </div>
+    <div className="field">
+      <div><Mark i={2}/><h2 className="font-display">{ar?'يوجا على الشاطئ':'Practice by the water'}</h2><p>{ar?'افردي المات على الرمل، خدي نفس، واتحرّكي مع المجموعة على إيقاعك.':'Roll out a mat on the sand. Take a breath, move with the group and find your own pace.'}</p><a href="/retreats">{t('nav.retreats')} ↗</a></div>
+      <video controls muted playsInline loop preload="metadata" src="/practice.mp4#t=0.1" aria-label={ar?'تمرين يوجا جماعي على الشاطئ بدون صوت':'Silent beach yoga practice with the group'}/>
+    </div>
+  </section>
 }

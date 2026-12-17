@@ -52,32 +52,14 @@ export default function Retreats() {
 
   return (
     <section id="retreats" className="bg-cream">
-      {/* Full-bleed section opener — straight edges, quiet type */}
-      <div className="relative h-[68vh] min-h-[420px]">
-        <Image
-          src="/retreat-aswan.jpg"
-          alt=""
-          fill
-          className="object-cover object-[center_38%]"
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-ink/35" aria-hidden />
-        <div className="absolute inset-0 flex items-center">
-          <div className="max-w-7xl mx-auto px-6 w-full">
-            <Reveal>
-              <p className="eyebrow text-cream/75 mb-5">{t('retreats.label')}</p>
-              <h2 className="font-display text-cream font-bold text-4xl md:text-6xl leading-[1.08] max-w-2xl">
-                {t('retreats.title')}
-              </h2>
-              <p className="mt-5 text-cream/80 max-w-xl text-base md:text-lg">
-                {t('retreats.sub')}
-              </p>
-            </Reveal>
-          </div>
+      <header className="chapter">
+        <div><p className="eyebrow">{t('retreats.label')}</p>
+          <h1 className="font-display">{t('retreats.title')}</h1>
+          <p>{t('retreats.sub')}</p><a href="#trips">{lang==='ar'?'الرحلات القادمة':'Upcoming retreats'} ↓</a>
         </div>
-      </div>
-
-      <div className="relative overflow-hidden">
+        <Image src="/retreat-aswan.jpg" width={1000} height={700} priority alt="" />
+      </header>
+      <div id="trips" className="relative overflow-hidden">
       <FloatingBotanicals />
       <div className="relative z-10 max-w-7xl mx-auto px-6 py-16 md:py-24">
         {loaded && retreats.length === 0 && (

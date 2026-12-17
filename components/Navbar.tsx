@@ -129,7 +129,7 @@ export default function Navbar() {
       {/* Only mounted in DOM when open — no hidden fixed layers */}
       {open && (
         <div
-          className="fixed inset-0 z-[100] lg:hidden animate-menuFadeIn"
+          className="leaf-menu fixed inset-0 z-[100] lg:hidden animate-menuFadeIn"
           role="dialog"
           aria-modal="true"
           aria-label="Navigation menu"
@@ -141,7 +141,7 @@ export default function Navbar() {
           <FloatingBotanicals className="z-0" />
 
           {/* Content — above botanicals */}
-          <div className="relative z-10 h-full flex flex-col">
+          <div className="relative z-10 h-full overflow-y-auto flex flex-col">
             {/* Top bar — logo + close */}
             <div className="flex items-center justify-between px-5 h-14">
               <Link href="/" onClick={close} className="flex-shrink-0">
@@ -149,7 +149,7 @@ export default function Navbar() {
               </Link>
               <button
                 onClick={close}
-                className="p-1.5 text-ink hover:text-terracotta-deep transition-colors"
+                autoFocus className="p-3 text-ink hover:text-terracotta-deep transition-colors"
                 aria-label="Close menu"
               >
                 <X className="w-6 h-6" />
@@ -157,7 +157,7 @@ export default function Navbar() {
             </div>
 
             {/* Nav links — centered, large display font */}
-            <div className="flex-1 flex flex-col justify-center px-8">
+            <div className="flex-1 flex flex-col justify-center px-8 py-5">
               <ul className="space-y-1">
                 {NAV_LINKS.map((l, i) => (
                   <li
@@ -169,7 +169,7 @@ export default function Navbar() {
                       href={l.href}
                       onClick={close}
                       aria-current={pathname === l.href ? 'page' : undefined}
-                      className="group flex items-center py-3.5"
+                      className="group flex items-center py-1"
                     >
                       <span className="hidden sm:block w-0 group-hover:w-10 h-px bg-terracotta transition-all duration-300 me-0 group-hover:me-4" />
                       <span

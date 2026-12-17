@@ -26,17 +26,17 @@ export default function About() {
             aria-hidden
           />
           {ENJY_PHOTO ? (
-            <div className="relative z-10 aspect-[3/4] md:aspect-[4/5] overflow-hidden rounded-arch">
+            <div className="relative z-10 aspect-[3/4] md:aspect-[4/5] overflow-hidden rounded-sm">
               <Image
                 src={ENJY_PHOTO}
                 alt="Enjy Gebril"
                 fill
-                className="object-cover object-[center_45%]"
+                className="object-contain"
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>
           ) : (
-            <div className="relative z-10 aspect-[4/5] rounded-arch bg-sage-deep flex items-center justify-center p-10">
+            <div className="relative z-10 aspect-[4/5] rounded-sm bg-sage-deep flex items-center justify-center p-10">
               <p className="font-display font-bold text-cream lowercase text-4xl md:text-5xl leading-tight text-center">
                 align
                 <br />

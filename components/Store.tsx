@@ -33,8 +33,8 @@ export default function Store() {
         <div className="border-t hairline">
           {STORE_PRODUCTS.map((p, i) => (
             <Reveal key={p.icon} delay={i * 60}>
-              <div className="flex items-center justify-between gap-6 py-8 md:py-10 border-b hairline">
-                <h3 className="font-display font-bold text-2xl md:text-3xl text-ink/45">
+              <div className="flex flex-wrap items-center justify-between gap-3 py-6 border-b hairline">
+                <h3 className="font-display font-bold text-2xl md:text-3xl text-sage-deep">
                   {lang === 'ar' ? p.ar : p.en}
                 </h3>
                 <span className="eyebrow text-terracotta-deep shrink-0">

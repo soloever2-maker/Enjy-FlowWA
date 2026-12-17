@@ -54,7 +54,7 @@ export function Contact() {
                 href={c.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group block border hairline rounded-card p-9 transition-colors hover:bg-sage-deep hover:border-sage-deep h-full"
+                className="group block border-y hairline p-6 md:p-9 transition-colors hover:bg-sage-deep hover:border-sage-deep h-full"
               >
                 {typeof c.icon === 'string' ? (
                   <span className="block text-sage-deep group-hover:text-sage mb-6 transition-colors">
@@ -91,6 +91,7 @@ export function Footer() {
           className="mx-auto h-auto w-36 md:w-44"
         />
 
+        <nav className="foot-links"><a href="/about">{t('nav.about')}</a><a href="/classes">{t('nav.classes')}</a><a href="/retreats">{t('nav.retreats')}</a><a href="/store">{t('nav.store')}</a><a href="/contact#faq">FAQ</a><a href="/contact">{t('nav.contact')}</a></nav>
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-ink/8 pt-6 text-[0.8rem] text-ink-muted">
           <p>
             © {new Date().getFullYear()} Align with Enjy — {t('footer.rights')}
