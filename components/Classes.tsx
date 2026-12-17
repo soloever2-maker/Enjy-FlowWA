@@ -22,7 +22,7 @@ import SectionHeading from './SectionHeading'
 import Reveal from './Reveal'
 import FloatingBotanicals from './FloatingBotanicals'
 
-type ClassType = { name: string }
+type ClassType = { name: string; image_url?: string | null }
 
 export default function Classes({select}:{select?:(name:string)=>void} = {}) {
   const { lang, t } = useLang()
@@ -32,7 +32,7 @@ export default function Classes({select}:{select?:(name:string)=>void} = {}) {
     if (!supabase) return
     supabase
       .from('class_types')
-      .select('name')
+      .select('name, image_url')
       .then(({ data, error }) => {
         if (!error && data && data.length > 0) setClasses(data)
       })
@@ -53,7 +53,7 @@ export default function Classes({select}:{select?:(name:string)=>void} = {}) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
           {classes.map((c, i) => {
             const meta = byClassName(CLASS_META, c.name) ?? DEFAULT_CLASS_META
-            const image = byClassName(CLASS_IMAGES, c.name) ?? FALLBACK_CLASS_IMAGE
+            const image = c.image_url?.startsWith("https://vofputaakaqijednnksf.supabase.co/storage/v1/object/public/media/class-images/") ? c.image_url : byClassName(CLASS_IMAGES, c.name) ?? FALLBACK_CLASS_IMAGE
             const details = byClassName(CLASS_DETAILS, c.name) ?? DEFAULT_CLASS_DETAILS
             const isLastOdd =
               classes.length % 2 === 1 && i === classes.length - 1
@@ -74,6 +74,9 @@ export default function Classes({select}:{select?:(name:string)=>void} = {}) {
                   <div className="relative aspect-[3/2]  overflow-hidden">
                     <Image
                       src={image}
+                      onError={() => {
+                        if (c.image_url === image) setClasses(rows => rows.map(row => row === c ? {...row,image_url:null} : row))
+                      }}
                       alt={c.name}
                       fill
                       className="object-cover "

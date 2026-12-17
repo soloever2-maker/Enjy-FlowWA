@@ -1,3 +1,4 @@
+import Practice from '@/components/Practice'
 import SiteShell from '@/components/SiteShell'
 import Hero from '@/components/Hero'
 import FirstClass from '@/components/FirstClass'
@@ -8,6 +9,7 @@ export default function Home() {
   return (
     <SiteShell offsetTop={false}>
       <Hero />
+      <Practice />
       <FirstClass />
       <DownloadApp />
       <Reviews />
