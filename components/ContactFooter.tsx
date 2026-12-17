@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
-import { MessageCircle, Instagram, MapPin } from 'lucide-react'
+import { MessageCircle, Instagram, Facebook, MapPin } from 'lucide-react'
 import BrandIcon from './BrandIcon'
 import { useLang } from '@/lib/lang-context'
 import {
@@ -120,6 +120,7 @@ export function WhatsAppFloat() {
   const links = [
     { label: ar ? 'واتساب' : 'WhatsApp', href: WHATSAPP_URL, Icon: MessageCircle },
     { label: ar ? 'إنستجرام' : 'Instagram', href: INSTAGRAM_URL, Icon: Instagram },
+    { label: ar ? 'فيسبوك' : 'Facebook', href: 'https://www.facebook.com/share/19i6depYDm/', Icon: Facebook },
     { label: ar ? 'خرائط جوجل' : 'Google Maps', href: MAPS_URL, Icon: MapPin },
   ]
 
