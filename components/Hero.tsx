@@ -13,7 +13,7 @@ export default function Hero() {
   const { lang, t } = useLang()
 
   const ar=lang==='ar'
-  return <section id="top" className="pt-14 md:pt-16">
+  return <section id="top">
     <div className="cover">
       <Image src="/hero-beach.jpg" width={1376} height={768} priority sizes="100vw" alt={ar?'تمرين تمدد في الاستوديو':'Side stretch in the studio'}/>
       <div className="cover-copy">

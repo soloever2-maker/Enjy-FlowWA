@@ -177,3 +177,14 @@ main :focus-visible{outline:3px solid #b85f38;outline-offset:4px}
 .numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;padding:1.8rem .4rem}
 .numbers .eyebrow{letter-spacing:.09em}
 }
+
+.bloom-head{display:grid;place-items:center;position:relative;background:#f4efe5;padding:clamp(16px,3vh,32px) 0}
+.bloom-logo{position:relative;animation:unfold-logo .85s cubic-bezier(.2,.75,.3,1) both}
+.bloom-logo img{width:clamp(136px,min(41vw,21svh),214px);height:auto}
+.bloom-art{mask-image:linear-gradient(to right,black 5%,transparent 39%,transparent 61%,black 95%)}
+.bloom-toggle,.bloom-lang{display:grid;place-items:center;color:#35483e;width:48px;height:48px;top:clamp(16px,3vw,36px);border-radius:50%}
+.bloom-toggle{position:fixed;right:clamp(16px,4vw,64px);background:#fffaf1;box-shadow:0 3px 18px #35483e20;z-index:50}
+.bloom-lang{position:absolute;left:clamp(16px,4vw,64px);font-size:1rem;font-weight:600}
+.bloom-toggle:hover,.bloom-lang:hover{background:#35483e;color:#fffaf1}
+@keyframes unfold-logo{from{opacity:0;transform:translateY(-38%)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.bloom-logo,.bloom-art>*{animation:none!important}}

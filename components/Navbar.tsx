@@ -23,28 +23,19 @@ const NAV_LINKS = [
 function BrandLogo() {
   return (
     <Image
-      src="/align-with-enjy-horizontal.svg"
+      src="/align-with-enjy.svg"
       alt="Align with Enjy"
-      width={1985}
-      height={346}
-      className="h-auto w-32 lg:w-40"
+      width={1070} priority
+      height={1360}
+      className="h-14 w-auto"
     />
   )
 }
 
 export default function Navbar() {
   const { lang, setLang, t } = useLang()
-  const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
-
-  // Scroll shadow
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   // Lock body scroll when menu is open
   useEffect(() => {
@@ -69,67 +60,18 @@ export default function Navbar() {
 
   return (
     <>
-      {/* ── Fixed top bar ─────────────────────────────────────── */}
-      <header
-        className={`fixed top-0 inset-x-0 z-50 bg-cream transition-all duration-300 ${
-          scrolled ? 'border-b hairline shadow-sm' : ''
-        }`}
-      >
-        <nav className="max-w-7xl mx-auto px-5 md:px-6 h-14 md:h-16 flex items-center justify-between gap-4">
-          <Link href="/" className="flex-shrink-0">
-            <BrandLogo />
-          </Link>
-
-          {/* Desktop links */}
-          <ul className="hidden lg:flex items-center gap-9">
-            {NAV_LINKS.map((l) => (
-              <li key={l.href}>
-                <Link
-                  href={l.href}
-                  aria-current={pathname === l.href ? 'page' : undefined}
-                  className={`eyebrow hover:text-terracotta-deep transition-colors ${
-                    pathname === l.href ? 'text-terracotta-deep' : 'text-ink-muted'
-                  }`}
-                >
-                  {t(l.key)}
-                </Link>
-              </li>
-            ))}
-          </ul>
-
-          {/* Right side */}
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')}
-              className="eyebrow px-2 py-1 text-ink-muted hover:text-terracotta-deep transition-colors"
-              aria-label="Switch language"
-            >
-              {lang === 'ar' ? 'EN' : 'ع'}
-            </button>
-
-            <Link
-              href="/#app"
-              className="hidden lg:inline-flex btn-primary eyebrow px-6 py-2.5"
-            >
-              {t('nav.cta')}
-            </Link>
-
-            <button
-              onClick={() => setOpen(true)}
-              className="lg:hidden p-1.5 text-ink"
-              aria-label="Open menu"
-            >
-              <Menu className="w-6 h-6" />
-            </button>
-          </div>
-        </nav>
+      <header className="bloom-head">
+        <FloatingBotanicals className="bloom-art" />
+        <Link href="/" className="bloom-logo"><BrandLogo /></Link>
+        <button className="bloom-toggle" onClick={()=>setOpen(true)} aria-expanded={open} aria-label={lang==='ar'?'افتحي القائمة':'Open menu'}><Menu size={28}/></button>
+        <button className="bloom-lang" onClick={()=>setLang(lang==='ar'?'en':'ar')} aria-label="Switch language">{lang==='ar'?'EN':'عربي'}</button>
       </header>
 
       {/* ── Full-screen mobile menu ───────────────────────────── */}
       {/* Only mounted in DOM when open — no hidden fixed layers */}
       {open && (
         <div
-          className="leaf-menu fixed inset-0 z-[100] lg:hidden animate-menuFadeIn"
+          className="leaf-menu fixed inset-0 z-[100] animate-menuFadeIn"
           role="dialog"
           aria-modal="true"
           aria-label="Navigation menu"
@@ -141,7 +83,7 @@ export default function Navbar() {
           <FloatingBotanicals className="z-0" />
 
           {/* Content — above botanicals */}
-          <div className="relative z-10 h-full overflow-y-auto flex flex-col">
+          <div className="relative z-10 max-w-2xl mx-auto h-full overflow-y-auto flex flex-col">
             {/* Top bar — logo + close */}
             <div className="flex items-center justify-between px-5 h-14">
               <Link href="/" onClick={close} className="flex-shrink-0">
