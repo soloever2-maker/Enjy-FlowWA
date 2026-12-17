@@ -3,6 +3,7 @@
 // About Enjy — the person, not the rooms. Portrait slot reads from
 // ENJY_PHOTO in site-config; until a photo is provided, a clean
 // typographic block holds the space.
+import Credentials, {CertificateGallery} from './Credentials'
 import Image from 'next/image'
 import { useLang } from '@/lib/lang-context'
 import { ENJY_PHOTO } from '@/lib/site-config'
@@ -15,7 +16,7 @@ export default function About() {
   const { t } = useLang()
 
   return (
-    <section id="about" className="relative overflow-hidden py-16 md:py-24 bg-cream">
+    <><section id="about" className="relative overflow-hidden py-16 md:py-24 bg-cream">
       <FloatingBotanicals />
       <div className="relative z-10 max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-center">
         {/* Portrait */}
@@ -51,6 +52,7 @@ export default function About() {
         {/* Bio */}
         <Reveal delay={120}>
           <SectionHeading label={t('about.label')} title={t('about.title')} />
+          <Credentials />
           <div className="-mt-2 space-y-5 text-ink-muted leading-loose text-base md:text-lg">
             <p>{t('about.bio.1')}</p>
             <p>{t('about.bio.2')}</p>
@@ -58,7 +60,7 @@ export default function About() {
           <ul className="mt-10 border-t hairline">
             {(
               [
-                ['about.point.1', 'instructor'],
+
                 ['about.point.2', 'women-community'],
                 ['about.point.3', 'retreats'],
               ] as const
@@ -74,6 +76,6 @@ export default function About() {
           </ul>
         </Reveal>
       </div>
-    </section>
+    </section><CertificateGallery /></>
   )
 }

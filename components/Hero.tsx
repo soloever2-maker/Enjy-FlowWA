@@ -1,6 +1,7 @@
 'use client'
 
 import Mark from './Mark'
+import Credentials from './Credentials'
 import Image from 'next/image'
 import { useLang } from '@/lib/lang-context'
 import { STATS, ENJY_PHOTO } from '@/lib/site-config'
@@ -39,7 +40,7 @@ export default function Hero() {
     </div>
     <div className="story">
       {ENJY_PHOTO && <div className="portrait"><Image src={ENJY_PHOTO} alt="Enjy Gebril" width={620} height={800} sizes="(min-width:800px) 38vw,90vw" /></div>}
-      <div><Mark i={0}/><h2 className="font-display">{ar?'اتعرّفي على إنجي جبريل':'Meet Enjy Gebril'}</h2><p>{t('about.bio.1')}</p><a href="/about">{ar?'قصتها والاستوديو':'Her story and the studio'} ↗</a></div>
+      <div><Mark i={0}/><h2 className="font-display">{ar?'اتعرّفي على إنجي جبريل':'Meet Enjy Gebril'}</h2><Credentials compact/><p>{t('about.bio.1')}</p><a href="/about">{ar?'قصتها والاستوديو':'Her story and the studio'} ↗</a></div>
     </div>
     <div className="field">
       <div><Mark i={2}/><h2 className="font-display">{ar?'يوجا على الشاطئ':'Practice by the water'}</h2><p>{ar?'افردي المات على الرمل، خدي نفس، واتحرّكي مع المجموعة على إيقاعك.':'Roll out a mat on the sand. Take a breath, move with the group and find your own pace.'}</p><a href="/retreats">{t('nav.retreats')} ↗</a></div>
