@@ -188,3 +188,17 @@ main :focus-visible{outline:3px solid #b85f38;outline-offset:4px}
 .bloom-toggle:hover,.bloom-lang:hover{background:#35483e;color:#fffaf1}
 @keyframes unfold-logo{from{opacity:0;transform:translateY(-38%)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.bloom-logo,.bloom-art>*{animation:none!important}}
+
+.social-flower{position:fixed;z-index:40;inset-inline-end:clamp(10px,2vw,30px);bottom:clamp(64px,27svh,224px);color:#35483e}
+.social-flower button{display:grid;place-items:center;width:58px;height:58px;transition:transform .25s}
+.social-flower button span{display:block;width:52px;filter:drop-shadow(0 2px 3px #23342940);animation:petal-turn 24s linear infinite}
+.social-flower svg ellipse{fill:#fff5e4;stroke-width:1.45}
+.social-flower svg circle{fill:#d59471}
+.social-flower button:is(:hover,:focus-visible,[aria-expanded=true]){transform:scale(1.1) rotate(18deg)}
+.social-flower button[aria-expanded=true] span{animation-play-state:paused}
+.social-flower button:active{transform:scale(.92)}
+#studio-social{position:absolute;inset-inline-end:calc(100% + 10px);bottom:-22px;width:min(190px,calc(100vw - 100px));max-height:60svh;overflow:auto;background:#fffaf1;border:1px solid #35483e26;border-radius:18px;box-shadow:0 12px 32px #192b2430;padding:8px}
+#studio-social a{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 12px;border-radius:12px;font-weight:500}
+#studio-social a:is(:hover,:focus-visible){background:#dae1d2}
+@keyframes petal-turn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.social-flower button span{animation:none}.social-flower button{transition:none}}

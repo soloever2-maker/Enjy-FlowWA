@@ -1,7 +1,8 @@
 'use client'
 
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
-import { MessageCircle, Instagram } from 'lucide-react'
+import { MessageCircle, Instagram, MapPin } from 'lucide-react'
 import BrandIcon from './BrandIcon'
 import { useLang } from '@/lib/lang-context'
 import {
@@ -112,16 +113,52 @@ export function Footer() {
 
 export function WhatsAppFloat() {
   const { lang } = useLang()
+  const ar = lang === 'ar'
+  const [open, setOpen] = useState(false)
+  const root = useRef<HTMLDivElement>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
+  const links = [
+    { label: ar ? 'واتساب' : 'WhatsApp', href: WHATSAPP_URL, Icon: MessageCircle },
+    { label: ar ? 'إنستجرام' : 'Instagram', href: INSTAGRAM_URL, Icon: Instagram },
+    { label: ar ? 'خرائط جوجل' : 'Google Maps', href: MAPS_URL, Icon: MapPin },
+  ]
+
+  useEffect(() => {
+    if (!open) return
+    function outside(e: Event) {
+      if (e.target instanceof Node && !root.current?.contains(e.target)) setOpen(false)
+    }
+    function escape(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        setOpen(false)
+        trigger.current?.focus()
+      }
+    }
+    document.addEventListener('pointerdown', outside)
+    document.addEventListener('focusin', outside)
+    document.addEventListener('keydown', escape)
+    return () => {
+      document.removeEventListener('pointerdown', outside)
+      document.removeEventListener('focusin', outside)
+      document.removeEventListener('keydown', escape)
+    }
+  }, [open])
+
+  const label = ar ? 'طرق التواصل' : 'Social links'
   return (
-    <a
-      href={WHATSAPP_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={lang === 'en' ? 'Chat with us on WhatsApp (opens in a new tab)' : 'تواصلي معنا على واتساب (يفتح في نافذة جديدة)'}
-      className="fixed bottom-4 end-4 z-40 flex min-h-12 items-center gap-2 rounded-full border border-sage/40 bg-cream px-3 py-2 text-sage-deep shadow-lg transition-colors hover:bg-cream-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sage-deep"
-    >
-      <span className="block h-8 w-8" aria-hidden="true"><Daisy color="currentColor" /></span>
-      <span className="text-sm font-medium">{lang === 'en' ? 'WhatsApp' : 'واتساب'}</span>
-    </a>
+    <div className="social-flower" ref={root}>
+      <button type="button" ref={trigger} aria-label={label} aria-expanded={open}
+        aria-controls="studio-social" onClick={() => setOpen(v => !v)}>
+        <span aria-hidden="true"><Daisy color="currentColor" /></span>
+      </button>
+      <nav id="studio-social" aria-label={label} hidden={!open}>
+        {links.map(({ label, href, Icon }) => (
+          <a key={href} href={href} target="_blank" rel="noopener noreferrer"
+            onClick={() => setOpen(false)}>
+            <Icon size={20} aria-hidden="true" />{label}
+          </a>
+        ))}
+      </nav>
+    </div>
   )
 }
