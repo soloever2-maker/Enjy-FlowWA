@@ -57,7 +57,7 @@ export default function Retreats() {
           <h1 className="font-display">{t('retreats.title')}</h1>
           <p>{t('retreats.sub')}</p><a href="#trips">{lang==='ar'?'الرحلات القادمة':'Upcoming retreats'} ↓</a>
         </div>
-        <Image src="/retreat-aswan.jpg" width={1000} height={700} priority alt="" />
+        <Image src="/journal/seaside.jpg" width={1536} height={1152} priority alt={lang==="ar"?"المجموعة على البحر":"Retreat group by the sea"} />
       </header>
       <div id="trips" className="relative overflow-hidden">
       <FloatingBotanicals />
@@ -117,6 +117,23 @@ export default function Retreats() {
           ))}
         </div>
       </div>
+      </div>
+      <div className="max-w-6xl mx-auto px-5 pb-20 text-sage-deep">
+        <h2 className="font-display text-center text-4xl mb-9">{lang==='ar'?'لحظات من رحلاتنا':'Moments from past retreats'}</h2>
+        <div className="grid grid-cols-2 gap-3 md:gap-6">
+          {([
+            ['riverside','Yoga by the river','يوجا على ضفة النهر',1536,691],
+            ['mountains','On the mountain trail','على درب الجبل',1536,1152],
+            ['terrace','Together on the terrace','لقطة جماعية على التراس',1536,1152],
+          ] as const).map(([id,en,ar,w,h])=><a key={id} href={'/journal/'+id+'.jpg'} className={id==='riverside'?'col-span-2':''}>
+            <Image src={'/journal/'+id+'.jpg'} width={w} height={h} sizes={id==='riverside'?'100vw':'50vw'} alt={lang==='ar'?ar:en} className="w-full h-auto"/>
+          </a>)}
+        </div>
+        <div className="mt-3 md:mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-6">
+          {[['palms','Under the palms','تحت النخيل'],['circle','A circle by the sea','حلقة على البحر'],['garden','In the garden','في الحديقة']].map(([id,en,ar])=><a key={id} href={'/journal/'+id+'.jpg'}>
+            <Image src={'/journal/'+id+'.jpg'} width={1152} height={1536} sizes="(max-width:640px) 95vw,33vw" alt={lang==='ar'?ar:en} className="w-full h-auto"/>
+          </a>)}
+        </div>
       </div>
     </section>
   )

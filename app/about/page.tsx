@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function AboutEnjyPage() {
   return (
     <SiteShell>
-      <PageHero image="/about-hero.jpg" titleKey="nav.about" />
+      <PageHero image="/journal/enjy.jpg" titleKey="nav.about" />
       <About />
       <Studio />
     </SiteShell>
