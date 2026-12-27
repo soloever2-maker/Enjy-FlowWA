@@ -48,33 +48,43 @@ const flakes = Array.from({ length: 28 }, (_, i) => {
 })
 
 function Snowfall({ season }: { season: number | null }) {
-  const [running, setRunning] = useState(false)
-  const startedSeason = useRef<number | null>(null)
+  const [elapsed, setElapsed] = useState<number | null>(null)
+  const started = useRef<{ season: number; at: number } | null>(null)
 
   useEffect(() => {
-    setRunning(false)
+    setElapsed(null)
     if (season === null) return
 
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (motionPreference.matches) return
 
     const key = `align-winter-snow:${season}`
-    if (startedSeason.current !== season) {
-      try {
-        if (window.sessionStorage.getItem(key)) return
-        window.sessionStorage.setItem(key, '1')
-      } catch {
-        // Storage may be unavailable; the root layout still prevents route restarts.
+    const now = Date.now()
+    let start = started.current?.season === season ? started.current.at : now
+
+    try {
+      const stored = window.sessionStorage.getItem(key)
+      if (stored !== null) {
+        const parsed = Number(stored)
+        if (Number.isFinite(parsed) && parsed > 0) start = Math.min(now, parsed)
+      } else {
+        window.sessionStorage.setItem(key, String(start))
       }
-      startedSeason.current = season
+    } catch {
+      // A mounted root layout still preserves progress when storage is unavailable.
     }
 
-    setRunning(true)
-    const timer = window.setTimeout(() => setRunning(false), SNOW_DURATION_MS)
+    started.current = { season, at: start }
+    const alreadyElapsed = now - start
+    if (alreadyElapsed >= SNOW_DURATION_MS) return
+
+    // Resume, rather than restart, even after a full page load.
+    setElapsed(alreadyElapsed)
+    const timer = window.setTimeout(() => setElapsed(null), SNOW_DURATION_MS - alreadyElapsed)
     const stopOnReducedMotion = (event: MediaQueryListEvent) => {
       if (event.matches) {
         window.clearTimeout(timer)
-        setRunning(false)
+        setElapsed(null)
       }
     }
     motionPreference.addEventListener('change', stopOnReducedMotion)
@@ -84,12 +94,16 @@ function Snowfall({ season }: { season: number | null }) {
     }
   }, [season])
 
-  if (!running || season === null) return null
+  if (elapsed === null || season === null) return null
 
   return (
-    <div className="winter-snow" aria-hidden="true">
+    <div className="winter-snow" aria-hidden="true" style={{ animationDelay: `-${elapsed}ms` }}>
       {flakes.map((style, i) => (
-        <span key={i} className="winter-flake" style={style} />
+        <span
+          key={i}
+          className="winter-flake"
+          style={{ ...style, animationDelay: `calc(var(--flake-delay) - ${elapsed}ms)` }}
+        />
       ))}
     </div>
   )
