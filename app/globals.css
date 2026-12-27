@@ -202,3 +202,65 @@ main :focus-visible{outline:3px solid #b85f38;outline-offset:4px}
 #studio-social a:is(:hover,:focus-visible){background:#dae1d2}
 @keyframes petal-turn{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.social-flower button span{animation:none}.social-flower button{transition:none}}
+
+/* ── Winter decoration (December 1 – January 6) ────────────────── */
+/* The hat sits above the top-left of the existing wordmark, without covering it. */
+.bloom-logo.winter-logo {
+  --winter-logo-width: clamp(136px, min(41vw, 21svh), 214px);
+  padding-top: calc(var(--winter-logo-width) * .22);
+}
+
+.bloom-logo .winter-hat {
+  position: absolute;
+  top: 0;
+  left: 12%;
+  width: 36%;
+  height: auto;
+  transform: rotate(-8deg);
+  transform-origin: 52% 84%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.winter-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  animation: winterSnowFade 60s linear both;
+}
+
+.winter-flake {
+  position: absolute;
+  top: 0;
+  width: var(--flake-size);
+  height: var(--flake-size);
+  border-radius: 50%;
+  background: #fffdf7;
+  box-shadow: 0 0 2px 1px rgba(53, 72, 62, .12);
+  opacity: var(--flake-alpha);
+  animation: winterSnowFall var(--flake-duration) var(--flake-delay) linear infinite;
+}
+
+@keyframes winterSnowFall {
+  from { transform: translate3d(0, -8vh, 0); }
+  to { transform: translate3d(var(--flake-drift), 110vh, 0); }
+}
+
+@keyframes winterSnowFade {
+  0% { opacity: 0; }
+  6% { opacity: .9; }
+  38% { opacity: .75; }
+  72% { opacity: .36; }
+  100% { opacity: 0; }
+}
+
+@media (max-width: 640px) {
+  .winter-flake:nth-child(n+19) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .winter-snow, .winter-flake { display: none; animation: none; }
+}

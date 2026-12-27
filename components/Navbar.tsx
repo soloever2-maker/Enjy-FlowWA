@@ -11,6 +11,7 @@ import { Menu, X, Instagram, MessageCircle } from 'lucide-react'
 import { useLang } from '@/lib/lang-context'
 import { WHATSAPP_URL, INSTAGRAM_URL } from '@/lib/site-config'
 import FloatingBotanicals from './FloatingBotanicals'
+import { useWinterSeason } from './WinterSeason'
 
 const NAV_LINKS = [
   { href: '/classes', key: 'nav.classes' },
@@ -34,6 +35,7 @@ function BrandLogo() {
 
 export default function Navbar() {
   const { lang, setLang, t } = useLang()
+  const isWinter = useWinterSeason() !== null
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
 
@@ -62,7 +64,20 @@ export default function Navbar() {
     <>
       <header className="bloom-head">
         <FloatingBotanicals className="bloom-art" />
-        <Link href="/" className="bloom-logo"><BrandLogo /></Link>
+        <Link href="/" className={`bloom-logo${isWinter ? ' winter-logo' : ''}`}>
+          <BrandLogo />
+          {isWinter && (
+            <Image
+              src="/winter-hat.webp"
+              alt=""
+              aria-hidden="true"
+              width={320}
+              height={240}
+              unoptimized
+              className="winter-hat"
+            />
+          )}
+        </Link>
         <button className="bloom-toggle" onClick={()=>setOpen(true)} aria-expanded={open} aria-label={lang==='ar'?'افتحي القائمة':'Open menu'}><Menu size={28}/></button>
         <button className="bloom-lang" onClick={()=>setLang(lang==='ar'?'en':'ar')} aria-label="Switch language">{lang==='ar'?'EN':'عربي'}</button>
       </header>

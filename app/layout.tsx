@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Playfair_Display, Jost, IBM_Plex_Sans_Arabic, El_Messiri } from 'next/font/google'
 import { LangProvider } from '@/lib/lang-context'
+import WinterSeason from '@/components/WinterSeason'
 import './globals.css'
 
 const playfair = Playfair_Display({
@@ -65,8 +66,7 @@ export default function RootLayout({
         style={{ backgroundColor: '#F4EFE5' }}
       >
         <LangProvider>
-          {children}
-
+          <WinterSeason>{children}</WinterSeason>
         </LangProvider>
       </body>
     </html>
