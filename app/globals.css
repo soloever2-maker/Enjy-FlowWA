@@ -229,7 +229,7 @@ main :focus-visible{outline:3px solid #b85f38;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.social-flower button span{animation:none}.social-flower button{transition:none}}
 
 /* ── Winter decoration (December 1 – January 6) ────────────────── */
-/* Anchor the small seasonal hat to the final n of the first wordmark line.
+/* Anchor the seasonal hat to the top of the l in the first wordmark line.
    Physical left is intentional: the Latin logo does not mirror in RTL. */
 .bloom-logo.winter-logo {
   --winter-logo-width: clamp(136px, min(41vw, 21svh), 214px);
@@ -238,11 +238,10 @@ main :focus-visible{outline:3px solid #b85f38;outline-offset:4px}
 
 .bloom-logo .winter-hat {
   position: absolute;
-  /* The n spans x=873–1044 in the 1070-unit viewBox.
-     Offset the brim slightly right to compensate for the curved hat artwork. */
-  top: calc(var(--winter-logo-width) * .247);
-  left: 75.6%;
-  width: 18%;
+  /* Keep the adjacent i and its dot visible. */
+  top: calc(var(--winter-logo-width) * .15);
+  left: 36.7%;
+  width: 13%;
   height: auto;
   transform: translate(-50%, -100%) rotate(12deg);
   transform-origin: 50% 100%;
