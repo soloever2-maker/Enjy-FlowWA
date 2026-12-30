@@ -240,7 +240,7 @@ main :focus-visible{outline:3px solid #b85f38;outline-offset:4px}
   position: absolute;
   /* The n spans x=873–1044 in the 1070-unit viewBox.
      Offset the brim slightly right to compensate for the curved hat artwork. */
-  top: calc(var(--winter-logo-width) * .225);
+  top: calc(var(--winter-logo-width) * .247);
   left: 75.6%;
   width: 18%;
   height: auto;
