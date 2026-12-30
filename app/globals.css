@@ -150,11 +150,18 @@ html[dir=rtl] em{font-style:normal}
 .credential-badges{display:flex;align-items:center;gap:.9rem;flex-shrink:0}
 .credential-badges img{display:block;width:92px;height:92px;aspect-ratio:1;object-fit:contain;border-radius:50%;box-shadow:none;flex-shrink:0}
 .credential-gallery-image{display:block;width:176px;height:176px;aspect-ratio:1;object-fit:contain;border-radius:50%;margin-inline:auto}
+.credential-card-title{display:block;margin-top:.75rem;line-height:1.35}
+.credential-card-issuer{display:block;line-height:1.4}
+.credential-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;max-width:48rem;margin-inline:auto;align-items:start}
+.credential-gallery-grid>div{min-width:0}
 .story a.credential-link{display:inline-block;border:0;border-radius:0;background:transparent;color:inherit;padding:0;margin:0;font-size:.95rem;text-decoration:underline;text-underline-offset:4px}
 .story a.credential-link:hover{color:#90492f;background:transparent}
 @media(max-width:640px){
-.credential-badges img{width:72px;height:72px}
-.credential-gallery-image{width:136px;height:136px}
+.credential-badges img{width:60px;height:60px}
+.credential-gallery-image{width:clamp(76px,23vw,92px);height:auto;aspect-ratio:1}
+.credential-gallery-grid{gap:.85rem}
+.credential-card-title{font-size:.875rem;margin-top:.65rem;line-height:1.35;overflow-wrap:anywhere}
+.credential-card-issuer{font-size:.78rem;margin-top:.25rem}
 .credential-compact{gap:.75rem 1rem}
 }
 @media(max-width:840px){
@@ -164,7 +171,8 @@ html[dir=rtl] em{font-style:normal}
 }
 .story a,.field a,.chapter a{margin-top:1.7rem;margin-inline-end:.5rem}
 .field{background:#ebd4c1;grid-template-columns:1.25fr 1fr}
-.field video{width:min(100%,394px);justify-self:center;aspect-ratio:464/848;background:#35483e}
+.practice-frame{width:min(100%,418px);justify-self:center;min-width:0;padding:clamp(7px,1vw,12px);background:#f4efe5;border:1px solid #35483e66;border-radius:10px;box-shadow:0 10px 28px #35483e1a}
+.practice-frame video{display:block;width:100%;height:auto;aspect-ratio:464/848;background:#35483e;border-radius:5px}
 .chapter>div{padding:5vw}
 .chapter>img{width:100%;height:auto}
 .chapter h1{font-size:clamp(2.4rem,4vw,5rem)}
@@ -188,7 +196,7 @@ main :focus-visible{outline:3px solid #b85f38;outline-offset:4px}
 .actions,.chapter nav{justify-content:center;gap:.5rem}
 .actions a,.chapter a{padding:.8rem 1rem;font-size:.94rem}
 .story,.field{padding:3rem 7vw;gap:2.5rem;align-items:stretch}
-.field video{align-self:center;width:min(86%,360px)}
+.field .practice-frame{align-self:center;width:min(90%,380px)}
 .chapter>img{order:-1}
 .chapter svg{margin:auto}
 .numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;padding:1.8rem .4rem}
@@ -221,20 +229,21 @@ main :focus-visible{outline:3px solid #b85f38;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.social-flower button span{animation:none}.social-flower button{transition:none}}
 
 /* ── Winter decoration (December 1 – January 6) ────────────────── */
-/* The hat sits above the top-left of the existing wordmark, without covering it. */
+/* Anchor the small seasonal hat to the final n of the first wordmark line.
+   Physical left is intentional: the Latin logo does not mirror in RTL. */
 .bloom-logo.winter-logo {
   --winter-logo-width: clamp(136px, min(41vw, 21svh), 214px);
-  padding-top: calc(var(--winter-logo-width) * .22);
+  padding-top: calc(var(--winter-logo-width) * .12);
 }
 
 .bloom-logo .winter-hat {
   position: absolute;
-  top: 0;
-  left: 12%;
-  width: 36%;
+  top: calc(var(--winter-logo-width) * .24);
+  left: 70%;
+  width: 26%;
   height: auto;
-  transform: rotate(-8deg);
-  transform-origin: 52% 84%;
+  transform: translate(-50%, -76%) rotate(12deg);
+  transform-origin: 50% 85%;
   pointer-events: none;
   user-select: none;
 }

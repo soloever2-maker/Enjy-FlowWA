@@ -16,8 +16,8 @@ function DocumentCard({item}:{item:Certificate}){
  const title=item[lang]
  return <div>
    <button className="w-full text-center" onClick={()=>dialog.current?.showModal()}>
-    <Image src={item.src} alt="" width={1536} height={1536} sizes="(max-width: 640px) 136px, 176px" className="credential-gallery-image"/>
-    <strong className="block mt-3">{title}</strong>{item.issuer}
+    <Image src={item.src} alt="" width={1536} height={1536} sizes="(max-width: 640px) 92px, 176px" className="credential-gallery-image"/>
+    <strong className="credential-card-title">{title}</strong><span className="credential-card-issuer">{item.issuer}</span>
    </button>
    <dialog ref={dialog} aria-label={title} className="m-auto bg-cream p-4 w-[94vw] max-w-5xl backdrop:bg-black/70">
     <div className="flex items-center justify-between mb-3">
@@ -38,7 +38,7 @@ export default function Credentials({compact=false}:{compact?:boolean}){
    </div>
    {compact && <div className="credential-compact">
     <div className="credential-badges">
-      {certificates.map(item=><Image key={item.src} src={item.src} width={1536} height={1536} sizes="(max-width: 640px) 72px, 92px" alt={item[lang]} />)}
+      {certificates.map(item=><Image key={item.src} src={item.src} width={1536} height={1536} sizes="(max-width: 640px) 60px, 92px" alt={item[lang]} />)}
     </div>
     <a className="credential-link" href="/about#certificates">{ar?'اعتمادات إنجي':'Yoga Alliance credentials'} ↗</a>
    </div>}
@@ -50,7 +50,7 @@ export function CertificateGallery(){
  if(!certificates.length)return null
  return <section id="certificates" className="bg-cream px-6 pb-16 max-w-7xl mx-auto">
   <h2 className="font-display text-4xl text-center mb-10">{lang==='ar'?'اعتمادات إنجي':'Yoga Alliance credentials'}</h2>
-  <div className="grid gap-8 sm:grid-cols-2 max-w-3xl mx-auto">
+  <div className="credential-gallery-grid">
    {certificates.map(item=><DocumentCard key={item.src} item={item}/>)}
   </div>
  </section>

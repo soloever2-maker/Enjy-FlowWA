@@ -51,7 +51,9 @@ export default function Hero() {
     </div>
     <div className="field">
       <div><Mark i={2}/><h2 className="font-display">{ar?'يوجا على الشاطئ':'Practice by the water'}</h2><p>{ar?'افردي المات على الرمل، خدي نفس، واتحرّكي مع المجموعة على إيقاعك.':'Roll out a mat on the sand. Take a breath, move with the group and find your own pace.'}</p><a href="/retreats">{t('nav.retreats')} ↗</a></div>
-      <video controls muted playsInline loop preload="metadata" src="/practice.mp4#t=0.1" aria-label={ar?'تمرين يوجا جماعي على الشاطئ بدون صوت':'Silent beach yoga practice with the group'}/>
+      <div className="practice-frame">
+        <video controls muted playsInline loop preload="metadata" src="/practice.mp4#t=0.1" aria-label={ar?'تمرين يوجا جماعي على الشاطئ بدون صوت':'Silent beach yoga practice with the group'}/>
+      </div>
     </div>
   </section>
 }
