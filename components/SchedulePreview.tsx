@@ -7,7 +7,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, Clock } from 'lucide-react'
 import { useLang } from '@/lib/lang-context'
-import { supabase } from '@/lib/supabase'
+import { CAIRO_TIME_ZONE, cairoDateKey, classTime, fetchClassSessions, scheduleWindow, watchClassData, type ClassSession } from '@/lib/class-data'
 import {
 
   CLASS_META,
@@ -19,36 +19,30 @@ import SectionHeading from './SectionHeading'
 import Reveal from './Reveal'
 import FloatingBotanicals from './FloatingBotanicals'
 
-const TIME_ZONE = 'Africa/Cairo'
+const TIME_ZONE = CAIRO_TIME_ZONE
 
 type DayClass = { time: string; name: string; href?: string }
 type ScheduleDay = { key: string; day: { ar: string; en: string }; classes: DayClass[] }
 
-type SessionRow = {
-  id: string
-  start_time: string
-  class_type: { name: string } | { name: string }[] | null
-}
+type SessionRow = ClassSession
 
 function groupByDay(rows: SessionRow[]): ScheduleDay[] {
-  const dayKey = new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit' })
   const dayEn = new Intl.DateTimeFormat('en-US', { timeZone: TIME_ZONE, weekday: 'long' })
   const dayAr = new Intl.DateTimeFormat('ar-EG', { timeZone: TIME_ZONE, weekday: 'long' })
-  const time = new Intl.DateTimeFormat('en-US', { timeZone: TIME_ZONE, hour: 'numeric', minute: '2-digit', hour12: true })
 
   const days: ScheduleDay[] = []
   for (const row of rows) {
-    const type = Array.isArray(row.class_type) ? row.class_type[0] : row.class_type
+    const type = row.class_type
     if (!type?.name) continue
     const start = new Date(row.start_time)
-    const key = dayKey.format(start)
+    const key = cairoDateKey(start)
     let day = days.find((d) => d.key === key)
     if (!day) {
       day = { key, day: { ar: dayAr.format(start), en: dayEn.format(start) }, classes: [] }
       days.push(day)
     }
     day.classes.push({
-      time: time.format(start),
+      time: classTime(start),
       name: type.name,
       href: `${APP_WEB_URL}/class?id=${row.id}`,
     })
@@ -59,28 +53,22 @@ function groupByDay(rows: SessionRow[]): ScheduleDay[] {
 export default function SchedulePreview({choice='',reset}:{choice?:string;reset?:()=>void}={}) {
   const { lang, t } = useLang()
   const [source,setDays]=useState<ScheduleDay[]>([])
-  const [loading,setLoading]=useState(Boolean(supabase))
+  const [loading,setLoading]=useState(true)
+  const [failed,setFailed]=useState(false)
   const days=choice?source.map(d=>({...d,classes:d.classes.filter(c=>c.name.trim().toLowerCase()===choice.trim().toLowerCase())})).filter(d=>d.classes.length):source
   const ar=lang==='ar'
 
-  useEffect(() => {
-    if (!supabase) return
-    const now = new Date()
-    const weekAhead = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000)
-    supabase
-      .from('class_sessions')
-      .select('id, start_time, class_type:class_types(name)')
-      .eq('is_cancelled', false)
-      .gte('start_time', now.toISOString())
-      .lt('start_time', weekAhead.toISOString())
-      .order('start_time', { ascending: true })
-      .then(({ data, error }) => {
-        setLoading(false)
-        if (error || !data || data.length === 0) return
-        const live = groupByDay(data as SessionRow[])
-        if (live.length > 0) setDays(live)
-      })
-  }, [])
+  useEffect(() => watchClassData(async current => {
+    try {
+      const { start, end } = scheduleWindow()
+      const rows = await fetchClassSessions(start, end)
+      if (current()) { setDays(groupByDay(rows)); setFailed(false) }
+    } catch {
+      if (current()) { setDays([]); setFailed(true) }
+    } finally {
+      if (current()) setLoading(false)
+    }
+  }), [])
 
   return (
     <section id="schedule" tabIndex={-1} className="relative overflow-hidden py-16 md:py-24 bg-cream">
@@ -96,7 +84,7 @@ export default function SchedulePreview({choice='',reset}:{choice?:string;reset?
 
         <div className="text-center pb-6" aria-live="polite">
           {choice && <p className="text-xl mb-3"><bdi>{choice}</bdi> · <button className="underline" onClick={reset}>{ar?'كل الحصص':'Show all classes'}</button></p>}
-          {loading ? (ar?'بنحمّل المواعيد…':'Loading sessions…') : !days.length ? (ar?'مفيش مواعيد ظاهرة هنا. راجعي الجدول الكامل في التطبيق.':'No times to show here. Check the full schedule in the app.') : (ar?'بتوقيت القاهرة · اختاري موعد للحجز':'Cairo time · Select a session to book')}
+          {loading ? (ar?'بنحمّل المواعيد…':'Loading sessions…') : failed ? (ar?'تعذّر تحميل المواعيد. بنحاول تاني.':'Could not load the schedule. Retrying…') : !days.length ? (ar?'مفيش مواعيد ظاهرة هنا. راجعي الجدول الكامل في التطبيق.':'No times to show here. Check the full schedule in the app.') : (ar?'بتوقيت القاهرة · اختاري موعد للحجز':'Cairo time · Select a session to book')}
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-1 border-t hairline">
           {days.map((day, di) => (
@@ -104,7 +92,7 @@ export default function SchedulePreview({choice='',reset}:{choice?:string;reset?
               <div className="py-7 border-b hairline">
                 {/* Day name */}
                 <h3 className="font-display font-bold text-lg md:text-xl text-ink mb-4">
-                  {lang === 'ar' ? day.day.ar : day.day.en}
+                  {lang === 'ar' ? day.day.ar : day.day.en} · {day.key.slice(8)}/{day.key.slice(5,7)}
                 </h3>
 
                 {/* Classes */}

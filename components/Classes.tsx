@@ -7,9 +7,8 @@ import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { ArrowUpRight, Clock } from 'lucide-react'
 import { useLang } from '@/lib/lang-context'
-import { supabase } from '@/lib/supabase'
+import { fetchActiveClassTypes, watchClassData, type ActiveClass } from '@/lib/class-data'
 import {
-  FALLBACK_CLASSES,
   CLASS_META,
   CLASS_IMAGES,
   CLASS_DETAILS,
@@ -22,21 +21,24 @@ import SectionHeading from './SectionHeading'
 import Reveal from './Reveal'
 import FloatingBotanicals from './FloatingBotanicals'
 
-type ClassType = { name: string; image_url?: string | null }
+type ClassType = ActiveClass
 
 export default function Classes({select}:{select?:(name:string)=>void} = {}) {
   const { lang, t } = useLang()
-  const [classes, setClasses] = useState<ClassType[]>(FALLBACK_CLASSES)
+  const [classes, setClasses] = useState<ClassType[]>([])
+  const [loading, setLoading] = useState(true)
+  const [failed, setFailed] = useState(false)
 
-  useEffect(() => {
-    if (!supabase) return
-    supabase
-      .from('class_types')
-      .select('name, image_url')
-      .then(({ data, error }) => {
-        if (!error && data && data.length > 0) setClasses(data)
-      })
-  }, [])
+  useEffect(() => watchClassData(async current => {
+    try {
+      const rows = await fetchActiveClassTypes()
+      if (current()) { setClasses(rows); setFailed(false) }
+    } catch {
+      if (current()) { setClasses([]); setFailed(true) }
+    } finally {
+      if (current()) setLoading(false)
+    }
+  }), [])
 
   return (
     <section id="classes" className="relative overflow-hidden py-16 md:py-24 bg-cream">
@@ -50,6 +52,11 @@ export default function Classes({select}:{select?:(name:string)=>void} = {}) {
           />
         </Reveal>
 
+        {(loading || failed || classes.length === 0) && (
+          <p role="status" className="text-center text-ink-muted mb-6">
+            {loading ? (lang === 'ar' ? 'بنحمّل الكلاسات…' : 'Loading classes…') : failed ? (lang === 'ar' ? 'تعذّر تحميل الكلاسات. بنحاول تاني.' : 'Could not load classes. Retrying…') : (lang === 'ar' ? 'لا توجد كلاسات نشطة حاليًا.' : 'No active classes at the moment.')}
+          </p>
+        )}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
           {classes.map((c, i) => {
             const meta = byClassName(CLASS_META, c.name) ?? DEFAULT_CLASS_META
@@ -60,7 +67,7 @@ export default function Classes({select}:{select?:(name:string)=>void} = {}) {
 
             return (
               <Reveal
-                key={c.name}
+                key={c.id}
                 delay={(i % 2) * 100}
                 className={
                   isLastOdd ? 'md:col-span-2 md:w-1/2 md:mx-auto md:px-[5px]' : ''
@@ -90,7 +97,7 @@ export default function Classes({select}:{select?:(name:string)=>void} = {}) {
                     <div className="absolute top-4 left-4 rtl:left-auto rtl:right-4 flex items-center gap-2">
                       <span className="inline-flex items-center gap-1.5 bg-sage-deep/85 backdrop-blur-sm text-cream text-xs font-medium px-3 py-1.5 rounded-full">
                         <Clock className="w-3 h-3" />
-                        {details.duration} {lang === 'ar' ? 'د' : 'min'}
+                        {c.duration_min ?? details.duration} {lang === 'ar' ? 'د' : 'min'}
                       </span>
                       <span className="bg-sage-soft/95 backdrop-blur-sm text-sage-deep text-xs font-medium px-3 py-1.5 rounded-full">
                         {lang === 'ar' ? details.level.ar : details.level.en}

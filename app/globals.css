@@ -144,7 +144,24 @@ html[dir=rtl] em{font-style:normal}
 .numbers>div{flex-direction:column;text-align:center}
 .story,.chapter,.field{display:grid;grid-template-columns:45fr 55fr;align-items:center}
 .story,.field{padding:6vw max(7%,(100% - 1160px)/2);gap:9%;color:#35483e}
-.story img{width:100%;height:auto;box-shadow:-14px 14px #d4ddcf}
+.story>.portrait>img{display:block;width:100%;height:auto;box-shadow:-14px 14px #d4ddcf}
+.story>div{min-width:0}
+.credential-compact{display:flex;align-items:center;flex-wrap:wrap;gap:1rem 1.2rem;margin:0 0 1.25rem}
+.credential-badges{display:flex;align-items:center;gap:.9rem;flex-shrink:0}
+.credential-badges img{display:block;width:92px;height:92px;aspect-ratio:1;object-fit:contain;border-radius:50%;box-shadow:none;flex-shrink:0}
+.credential-gallery-image{display:block;width:176px;height:176px;aspect-ratio:1;object-fit:contain;border-radius:50%;margin-inline:auto}
+.story a.credential-link{display:inline-block;border:0;border-radius:0;background:transparent;color:inherit;padding:0;margin:0;font-size:.95rem;text-decoration:underline;text-underline-offset:4px}
+.story a.credential-link:hover{color:#90492f;background:transparent}
+@media(max-width:640px){
+.credential-badges img{width:72px;height:72px}
+.credential-gallery-image{width:136px;height:136px}
+.credential-compact{gap:.75rem 1rem}
+}
+@media(max-width:840px){
+.story>.portrait{width:min(100%,420px);align-self:center}
+.story>.portrait>img{box-shadow:-8px 8px #d4ddcf}
+.story{gap:1.8rem}
+}
 .story a,.field a,.chapter a{margin-top:1.7rem;margin-inline-end:.5rem}
 .field{background:#ebd4c1;grid-template-columns:1.25fr 1fr}
 .field video{width:min(100%,394px);justify-self:center;aspect-ratio:464/848;background:#35483e}

@@ -16,7 +16,7 @@ function DocumentCard({item}:{item:Certificate}){
  const title=item[lang]
  return <div>
    <button className="w-full text-center" onClick={()=>dialog.current?.showModal()}>
-    <Image src={item.src} alt="" width={240} height={240} className="mx-auto w-36 h-36 rounded-full"/>
+    <Image src={item.src} alt="" width={1536} height={1536} sizes="(max-width: 640px) 136px, 176px" className="credential-gallery-image"/>
     <strong className="block mt-3">{title}</strong>{item.issuer}
    </button>
    <dialog ref={dialog} aria-label={title} className="m-auto bg-cream p-4 w-[94vw] max-w-5xl backdrop:bg-black/70">
@@ -36,9 +36,11 @@ export default function Credentials({compact=false}:{compact?:boolean}){
    <div className="flex items-center gap-3 my-6 bg-sage-deep text-cream px-5 py-4 text-lg font-medium">
     <Award className="shrink-0" size={32} aria-hidden="true"/>{t('about.point.1')}
    </div>
-   {compact && <div className="flex items-center flex-wrap gap-4 mb-5">
-    {certificates.map(item=><Image key={item.src} src={item.src} width={78} height={78} className="rounded-full" alt={item[lang]} />)}
-    <a style={{margin:0,padding:0,border:0,background:'transparent',color:'inherit',textDecoration:'underline'}} href="/about#certificates">{ar?'اعتمادات إنجي':'Yoga Alliance credentials'} ↗</a>
+   {compact && <div className="credential-compact">
+    <div className="credential-badges">
+      {certificates.map(item=><Image key={item.src} src={item.src} width={1536} height={1536} sizes="(max-width: 640px) 72px, 92px" alt={item[lang]} />)}
+    </div>
+    <a className="credential-link" href="/about#certificates">{ar?'اعتمادات إنجي':'Yoga Alliance credentials'} ↗</a>
    </div>}
  </>
 }

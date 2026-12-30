@@ -1,5 +1,7 @@
 'use client'
 
+import { useEffect, useState } from 'react'
+import { fetchActiveClassTypes, watchClassData } from '@/lib/class-data'
 import Mark from './Mark'
 import Credentials from './Credentials'
 import Image from 'next/image'
@@ -13,6 +15,11 @@ const STAT_ICONS: BrandIconName[] = ['balance', 'women-community', 'yoga']
 export default function Hero() {
   const { lang, t } = useLang()
 
+  const [classCount, setClassCount] = useState<number | null>(null)
+  useEffect(() => watchClassData(async current => {
+    try { const rows = await fetchActiveClassTypes(); if (current()) setClassCount(rows.length) }
+    catch { if (current()) setClassCount(null) }
+  }), [])
   const ar=lang==='ar'
   return <section id="top">
     <div className="cover">
@@ -25,17 +32,17 @@ export default function Hero() {
       </div>
     </div>
     <div className="numbers">
-    {STATS.map((s, i) => (
+    {STATS.map((s, i) => (i === 2 && classCount === null ? null : (
             <div key={s.en} className="flex items-center gap-2 md:gap-3">
               <BrandIcon name={STAT_ICONS[i] ?? 'balance'} className="w-7 h-7 md:w-9 md:h-9" />
               <span className="font-display font-bold text-2xl md:text-4xl text-ink">
-                {s.value}
+                {i === 2 ? classCount : s.value}
               </span>
               <span className="eyebrow text-ink-muted text-[0.6rem] md:text-[0.72rem]">
                 {lang === 'ar' ? s.ar : s.en}
               </span>
             </div>
-          ))}
+          )))}
 
     </div>
     <div className="story">

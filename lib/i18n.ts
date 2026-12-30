@@ -63,7 +63,7 @@ export const DICT = {
 
   // ---- Schedule Preview
   'schedule.label': { ar: 'الجدول الأسبوعي', en: 'Weekly Schedule' },
-  'schedule.title': { ar: 'مواعيد الأسبوع', en: 'This week\u2019s schedule' },
+  'schedule.title': { ar: 'مواعيد الـ٧ أيام القادمة', en: 'Next 7 days' },
   'schedule.sub': {
     ar: 'نظرة سريعة على الكلاسات — المواعيد الكاملة والحجز من التطبيق',
     en: 'A quick look at the classes — full schedule and booking in the app',

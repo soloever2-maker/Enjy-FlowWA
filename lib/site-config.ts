@@ -28,7 +28,7 @@ export const PRIVACY_URL = 'https://app.alignwithenjy.com/privacy'
 export const STATS = [
   { value: '8+', ar: 'سنوات خبرة', en: 'Years of Experience' },
   { value: '500+', ar: 'عضوة سعيدة', en: 'Happy Members' },
-  { value: '5', ar: 'أنواع كلاسات', en: 'Class Styles' },
+  { value: '', ar: 'أنواع كلاسات', en: 'Class Styles' },
 ]
 
 // Store teaser products (placeholders until the real store opens)
@@ -41,16 +41,6 @@ export const STORE_PRODUCTS = [
 // Pre-filled WhatsApp message for the store "notify me" button
 export const STORE_NOTIFY_MESSAGE_AR = 'أريد إشعاري عند افتتاح متجر Align 🛍️'
 export const STORE_NOTIFY_MESSAGE_EN = 'Please notify me when the Align store opens 🛍️'
-
-// Fallback classes — the REAL five classes from the app, used when
-// Supabase env vars are missing or the fetch fails. Never invent data.
-export const FALLBACK_CLASSES = [
-  { name: 'Power Yoga' },
-  { name: 'Mat Pilates' },
-  { name: 'Gentle Yoga & Recovery' },
-  { name: 'Belly Rhythmic Dancing' },
-  { name: 'Aqua Aerobics' },
-]
 
 // Class images — keyed by class name
 export const CLASS_IMAGES: Record<string, string> = {
@@ -152,52 +142,6 @@ export const DEFAULT_CLASS_DETAILS = {
   duration: '60',
   level: { ar: 'جميع المستويات', en: 'All Levels' },
 }
-
-// Weekly schedule preview — condensed version for the website
-export const SCHEDULE_PREVIEW = [
-  {
-    day: { ar: 'الأحد', en: 'Sunday' },
-    classes: [
-      { time: '9:00 AM', name: 'Power Yoga' },
-      { time: '6:00 PM', name: 'Mat Pilates' },
-    ],
-  },
-  {
-    day: { ar: 'الإثنين', en: 'Monday' },
-    classes: [
-      { time: '9:00 AM', name: 'Gentle Yoga & Recovery' },
-      { time: '6:00 PM', name: 'Belly Rhythmic Dancing' },
-    ],
-  },
-  {
-    day: { ar: 'الثلاثاء', en: 'Tuesday' },
-    classes: [
-      { time: '9:00 AM', name: 'Power Yoga' },
-      { time: '6:00 PM', name: 'Aqua Aerobics' },
-    ],
-  },
-  {
-    day: { ar: 'الأربعاء', en: 'Wednesday' },
-    classes: [
-      { time: '9:00 AM', name: 'Mat Pilates' },
-      { time: '6:00 PM', name: 'Gentle Yoga & Recovery' },
-    ],
-  },
-  {
-    day: { ar: 'الخميس', en: 'Thursday' },
-    classes: [
-      { time: '9:00 AM', name: 'Power Yoga' },
-      { time: '6:00 PM', name: 'Belly Rhythmic Dancing' },
-    ],
-  },
-  {
-    day: { ar: 'السبت', en: 'Saturday' },
-    classes: [
-      { time: '9:00 AM', name: 'Aqua Aerobics' },
-      { time: '11:00 AM', name: 'Gentle Yoga & Recovery' },
-    ],
-  },
-]
 
 // FAQ items
 export const FAQ_ITEMS = [
